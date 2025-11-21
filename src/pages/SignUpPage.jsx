@@ -7,11 +7,12 @@ import { HeartPulse } from "lucide-react";
 
 /**
  * Custom Label component mimicking ShadCN/UI styling.
+ * Updated: Changed text color to white for glass morphism contrast.
  */
 const Label = ({ htmlFor, children }) => (
   <label
     htmlFor={htmlFor}
-    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-700"
+    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-white"
   >
     {children}
   </label>
@@ -19,6 +20,7 @@ const Label = ({ htmlFor, children }) => (
 
 /**
  * Custom Input component mimicking ShadCN/UI styling.
+ * Updated: Changed to translucent white background, white border, and white text/placeholder for glass look.
  */
 const Input = ({
   id,
@@ -39,8 +41,8 @@ const Input = ({
     required={required}
     minLength={minLength}
     pattern={pattern}
-    // Tailwind classes mimicking the Input component style
-    className="flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm placeholder:text-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 transition-colors"
+    // Updated Tailwind classes for glass morphism inputs
+    className="flex h-10 w-full rounded-md border border-white/20 bg-white/10 px-3 py-2 text-sm placeholder:text-white/70 text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white focus-visible:ring-offset-1 focus-visible:ring-offset-transparent disabled:cursor-not-allowed disabled:opacity-50 transition-colors"
   />
 );
 
@@ -52,12 +54,12 @@ const Button = ({ type, onClick, disabled, children, loading }) => (
     type={type}
     onClick={onClick}
     disabled={disabled}
-    // Combined Tailwind classes to replicate the 'hero' gradient style
+    // Corrected 'bg-linear-to-r' to 'bg-gradient-to-r'
     className="w-full inline-flex items-center justify-center rounded-lg text-sm font-semibold transition-colors 
-               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 
-               h-11 px-8 
-               bg-linear-to-r from-teal-500 to-blue-600 text-white shadow-lg 
-               hover:from-teal-600 hover:to-blue-700 hover:shadow-xl focus-visible:ring-blue-600"
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 
+              h-11 px-8 
+              bg-gradient-to-r from-teal-500 to-blue-600 text-white shadow-lg 
+              hover:from-teal-600 hover:to-blue-700 hover:shadow-xl focus-visible:ring-blue-600"
   >
     {loading ? "Processing..." : children}
   </button>
@@ -77,15 +79,13 @@ const SignupPage = () => {
 
   const [loading, setLoading] = useState(false);
 
-  // Removed useEffect for Supabase session checking and auto-redirect.
-
   const handleAuth = async (e) => {
     e.preventDefault(); // Prevent page reload
     setLoading(true);
 
     try {
       // Form Validation Logic
-      if (!firstName || !lastName || !phone || !city) {
+      if (!firstName || !lastName || !phone || !city || !email || !password) {
         throw new Error(
           "Please fill out all required details for registration."
         );
@@ -113,23 +113,37 @@ const SignupPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-hero px-4">
-      {/* Signup Card Container (Updated styling to match Login Page) */}
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
-        <div className="text-center mb-8">
-          {/* App Logo/Icon (Updated styling to match Login Page) */}
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-linear-to-r from-teal-500 to-blue-600 rounded-2xl mb-4 shadow-md">
+    // Updated: Main container now includes video background and dark overlay
+    <div className="min-h-screen relative flex items-center justify-center px-4">
+      {/* 1. Background Video Element (Copied from LoginPage) */}
+      <video
+        className="absolute inset-0 w-full h-full object-cover z-0"
+        src="https://www.pexels.com/download/video/19096561/"
+        autoPlay
+        loop
+        muted
+        playsInline
+      />
+
+      {/* 2. Dark Overlay for better text and card contrast (Copied from LoginPage) */}
+      <div className="absolute inset-0 bg-gray-900 opacity-60 z-0"></div>
+
+      {/* Signup Card Container */}
+      {/* Updated: Applied glass morphism styles (translucent background, heavy blur, light border) */}
+      <div className="w-full max-w-xl bg-white/5 backdrop-blur-xl rounded-2xl shadow-2xl p-8 border border-white/20 z-10">
+        <div className="text-center mb-6">
+          {/* App Logo/Icon */}
+          {/* <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-teal-500 to-blue-600 rounded-2xl mb-4 shadow-md">
             <HeartPulse className="w-8 h-8 text-white" />
-          </div>
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">
-            Join HealthPro
-          </h1>
-          <p className="text-gray-500">
+          </div> */}
+          {/* Updated: Text color to white */}
+          <h1 className="text-3xl font-bold text-white mb-2">Join HealthPro</h1>
+          <p className="text-white/80">
             Create an account to get personalized health insights
           </p>
         </div>
 
-        <form onSubmit={handleAuth} className="space-y-4">
+        <form onSubmit={handleAuth} className="space-y-2">
           <div className="grid grid-cols-2 gap-4">
             {/* First Name Input */}
             <div className="space-y-2">
@@ -217,11 +231,12 @@ const SignupPage = () => {
         </form>
 
         {/* Sign In Link */}
-        <div className="mt-6 text-center">
+        <div className="mt-4 text-center">
+          {/* Updated: Link color to a light teal */}
           <button
             type="button"
             onClick={() => navigate("/login")}
-            className="text-sm text-blue-600 hover:underline transition-colors"
+            className="text-sm text-teal-400 hover:underline transition-colors"
           >
             Already have an account? Sign in
           </button>

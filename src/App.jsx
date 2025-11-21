@@ -32,7 +32,6 @@ function App() {
         <ScrollToTop />
         <ReactLenis root>
           <Navbar />
-          {/* Note: The dashboard pages use a light background, so changing bg-black to bg-gray-50 for consistency */}
           <main className="min-h-screen bg-gray-50">
             <Routes>
               {/* Public Pages */}

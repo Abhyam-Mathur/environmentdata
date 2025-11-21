@@ -10,132 +10,142 @@ import {
 } from "react-icons/fa";
 
 function Footer() {
+  // Use a bright, trustworthy color like Blue or Green for a safety-focused site
+  const accentColor = "blue-500";
+
   return (
     <footer className="bg-gray-900 text-gray-400 py-12 md:py-16 ">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Grid: Logo/Contact | Links | Social */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8 border-b border-gray-700 pb-10 mb-8">
-          {/* Column 1: Logo and Company Info (Spans 2 columns on mobile/tablet) */}
+          {/* Column 1: Logo and Organization Mission */}
           <div className="col-span-2 md:col-span-2">
             {/* Logo Placeholder */}
             <Link
               to="/"
               className="text-2xl font-extrabold text-white uppercase tracking-wider mb-4 flex items-center"
             >
-              <span className="text-red-500 mr-1 text-3xl">R</span>IG 360 MEDIA
+              <span className={`text-${accentColor} mr-1 text-3xl`}>C</span>
+              HILDSAFE ENVIRON
             </Link>
 
             <p className="text-sm font-light mt-4 max-w-xs leading-relaxed">
-              Editorial-based video production, virtual events, and AI-powered
-              media intelligence. Honesty in every story.
+              Committed to creating a safer digital and physical environment for
+              children and families. Learn. Protect. Act.
             </p>
 
-            {/* Address & Contact Info */}
+            {/* Address & Contact Info (Helpline/Office) */}
             <div className="mt-6 text-sm space-y-1">
-              <p>Sector A, Pocket A, 1022 Vasant Kunj, New Delhi - 110070</p>
               <p>
-                Phone:{" "}
-                <a href="tel:+919811045015" className="hover:text-red-500">
-                  +91 98110 45015
+                Global Headquarters: 123 Safety Way, Suite 100, City, Country,
+                90210
+              </p>
+              <p>
+                24/7 Helpline:{" "}
+                <a
+                  href="tel:+1800555SAFE"
+                  className={`hover:text-${accentColor}`}
+                >
+                  +1 (800) 555-SAFE
                 </a>
               </p>
               <p>
-                Email:{" "}
+                Email Support:{" "}
                 <a
-                  href="mailto:rig360media@gmail.com"
-                  className="hover:text-red-500"
+                  href="mailto:support@childsafeenviron.org"
+                  className={`hover:text-${accentColor}`}
                 >
-                  rig360media@gmail.com
+                  support@childsafeenviron.org
                 </a>
               </p>
             </div>
           </div>
 
-          {/* Column 2: Quick Links (Core Pages) */}
+          {/* Column 2: Safety & Support Links */}
           <div className="md:col-span-1">
             <h3 className="text-lg font-bold text-white mb-4 uppercase tracking-wider">
-              Services
+              Safety & Support
             </h3>
             <ul className="space-y-3 text-sm">
               <li>
                 <Link
-                  to="/productions"
-                  className="hover:text-red-500 transition-colors"
+                  to="/report-issue"
+                  className={`hover:text-${accentColor} transition-colors`}
                 >
-                  Productions
+                  Report an Issue ⚠️
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/services"
-                  className="hover:text-red-500 transition-colors"
+                  to="/help-resources"
+                  className={`hover:text-${accentColor} transition-colors`}
                 >
-                  Our Services
+                  Help Resources
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/media-intelligence"
-                  className="hover:text-red-500 transition-colors"
+                  to="/safeguarding-policy"
+                  className={`hover:text-${accentColor} transition-colors`}
                 >
-                  Media Intelligence
+                  Safeguarding Policy
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/about-us"
-                  className="hover:text-red-500 transition-colors"
+                  to="/get-involved"
+                  className={`hover:text-${accentColor} transition-colors`}
                 >
-                  About Us
+                  Get Involved / Donate
                 </Link>
               </li>
               <li>
                 <Link
                   to="/contact-us"
-                  className="hover:text-red-500 transition-colors"
+                  className={`hover:text-${accentColor} transition-colors`}
                 >
-                  Contact
+                  Contact Us
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Legal Links */}
+          {/* Column 3: Trust & Governance Links */}
           <div className="md:col-span-1">
             <h3 className="text-lg font-bold text-white mb-4 uppercase tracking-wider">
-              Legal
+              Trust & Governance
             </h3>
             <ul className="space-y-3 text-sm">
               <li>
                 <Link
                   to="/privacy-policy"
-                  className="hover:text-red-500 transition-colors"
+                  className={`hover:text-${accentColor} transition-colors`}
                 >
                   Privacy Policy
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/terms-conditions"
-                  className="hover:text-red-500 transition-colors"
+                  to="/terms-of-use"
+                  className={`hover:text-${accentColor} transition-colors`}
                 >
-                  Terms & Conditions
+                  Terms of Use
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/refund-policy"
-                  className="hover:text-red-500 transition-colors"
+                  to="/cookie-policy"
+                  className={`hover:text-${accentColor} transition-colors`}
                 >
-                  Refund Policy
+                  Cookie Policy
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/journalism"
-                  className="hover:text-red-500 transition-colors"
+                  to="/mission-values"
+                  className={`hover:text-${accentColor} transition-colors`}
                 >
-                  Journalism Ethics
+                  Our Mission & Values
                 </Link>
               </li>
             </ul>
@@ -144,42 +154,42 @@ function Footer() {
           {/* Column 4: Social Media (Spans 1 column) */}
           <div className="md:col-span-1">
             <h3 className="text-lg font-bold text-white mb-4 uppercase tracking-wider">
-              Follow Us
+              Connect With Us
             </h3>
             <div className="flex space-x-4">
               <a
-                href="https://www.facebook.com/rig360media"
+                href="https://www.facebook.com/childsafeenviron" // Placeholder
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="text-xl hover:text-red-500 transition-colors"
+                className={`text-xl hover:text-${accentColor} transition-colors`}
               >
                 <FaFacebookF />
               </a>
               <a
-                href="https://twitter.com/rig360media"
+                href="https://twitter.com/childsafeenviron" // Placeholder
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Twitter"
-                className="text-xl hover:text-red-500 transition-colors"
+                className={`text-xl hover:text-${accentColor} transition-colors`}
               >
                 <FaTwitter />
               </a>
               <a
-                href="https://www.instagram.com/rig360media/"
+                href="https://www.instagram.com/childsafeenviron/" // Placeholder
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="text-xl hover:text-red-500 transition-colors"
+                className={`text-xl hover:text-${accentColor} transition-colors`}
               >
                 <FaInstagram />
               </a>
               <a
-                href="https://www.linkedin.com/company/rig360-media-pvt-ltd"
+                href="https://www.linkedin.com/company/childsafeenviron" // Placeholder
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="text-xl hover:text-red-500 transition-colors"
+                className={`text-xl hover:text-${accentColor} transition-colors`}
               >
                 <FaLinkedinIn />
               </a>
@@ -189,7 +199,7 @@ function Footer() {
 
         {/* Copyright */}
         <div className="text-center md:text-left text-sm pt-4">
-          &copy; {new Date().getFullYear()} RIG 360 Media Pvt. Ltd. All rights
+          &copy; {new Date().getFullYear()} ChildSafe Environ. All rights
           reserved.
         </div>
       </div>
