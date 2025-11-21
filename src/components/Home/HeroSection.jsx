@@ -1,23 +1,33 @@
 import React from "react";
-// Import useNavigate hook from react-router-dom
 import { useNavigate } from "react-router-dom";
 import { Heart } from "lucide-react";
 
 const ChildSafeEnvironsHome = () => {
-  // 1. Initialize the useNavigate hook
   const navigate = useNavigate();
 
-  // 2. Define the handler function for navigation
   const handleAuthRedirect = () => {
-    // Assuming your Login page route is "/login"
     navigate("/login");
   };
 
   return (
-    // Main container with the green-blue gradient background
-    <div className="min-h-screen flex flex-col items-center justify-center p-4 bg-gradient-to-r from-teal-500 to-blue-600">
+    // Main container needs to be relative to contain the absolute video
+    // Removed the gradient background class
+    <div className="min-h-screen relative flex flex-col items-center justify-center p-4">
+      {/* 1. Background Video Element */}
+      <video
+        className="absolute inset-0 w-full h-full object-cover z-0 brightness-75" // z-0 pushes it to the back, brightness-75 for a darker tint
+        src="https://www.pexels.com/download/video/19096560/"
+        autoPlay
+        loop
+        muted
+        playsInline
+      />
+      {/* Optional: A dark overlay for better text readability on top of the video */}
+      <div className="absolute inset-0 bg-black opacity-40 z-0"></div>
+
       {/* --- Main Content Area --- */}
-      <div className="text-center text-white max-w-2xl mx-auto">
+      {/* Add z-10 to ensure content is above the video */}
+      <div className="text-center text-white max-w-2xl mx-auto z-10">
         {/* Heart Icon */}
         <div className="mb-6">
           <Heart className="w-10 h-10 mx-auto" />
@@ -54,7 +64,8 @@ const ChildSafeEnvironsHome = () => {
       </div>
 
       {/* --- Feature Cards Section --- */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl w-full">
+      {/* Add z-10 to ensure cards are above the video */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl w-full z-10">
         {/* AI Reports Card */}
         <FeatureCard
           title="AI Reports"
@@ -77,7 +88,7 @@ const ChildSafeEnvironsHome = () => {
   );
 };
 
-// Helper Component for the Feature Cards
+// Helper Component for the Feature Cards (remains the same)
 const FeatureCard = ({ title, description }) => (
   <div className="bg-white/10 p-6 rounded-xl backdrop-blur-sm text-white border border-white/20 shadow-lg transition-all duration-300 hover:bg-white/20">
     <h3 className="text-xl font-bold mb-2">{title}</h3>

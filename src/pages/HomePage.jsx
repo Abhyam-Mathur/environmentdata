@@ -3,7 +3,7 @@ import HeroSection from "../components/Home/HeroSection";
 
 const Home = () => {
   return (
-    <div className="  bg-white ">
+    <div className=" bg-white ">
       <HeroSection></HeroSection>
     </div>
   );
