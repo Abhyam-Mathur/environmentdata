@@ -1,135 +1,227 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 // Assuming you are using a library like 'lucide-react' for icons
 import {
   Heart,
-  ArrowRight,
   Droplet,
   Cloud,
   FileText,
   Crown,
+  Activity,
+  SunMedium,
 } from "lucide-react";
 
-/**
- * Renders the HealthPro User Dashboard based on the provided image.
- */
-function HealthProDashboard() {
-  // Mock user data
-  const userName = "Akshat Negi";
+// --- Data for a small health snapshot (Simulated) ---
+const healthSnapshot = {
+  heartRate: 72,
+  stepsToday: 5120,
+  sleepScore: 8.1,
+};
 
-  // Helper component for the feature cards
-  const FeatureCard = ({
-    icon: Icon,
-    title,
-    subtitle,
-    description,
-    isPremium = false,
-  }) => {
-    // Conditional styling for the premium card
-    const cardClasses = isPremium
-      ? "p-6 rounded-lg border border-gray-200 bg-white shadow-sm flex flex-col justify-between"
-      : "p-6 rounded-lg border border-gray-200 bg-white shadow-sm hover:shadow-md transition duration-200 flex flex-col justify-between";
+// --- Helper component for the Feature Cards ---
+const FeatureCard = ({
+  icon: Icon,
+  title,
+  subtitle,
+  description,
+  isPremium = false,
+  onClick,
+}) => {
+  const navigate = useNavigate();
 
-    const titleColor = isPremium ? "text-yellow-600" : "text-gray-900";
-    const iconBg = isPremium ? "bg-yellow-100" : "bg-blue-50";
+  // Base styling for the card
+  const baseClasses =
+    "p-6 rounded-2xl shadow-lg h-full transition duration-300 flex flex-col justify-between";
 
-    return (
-      <div className={cardClasses}>
-        <div>
-          {/* Icon and Title */}
-          <div className="flex items-start mb-3">
-            <div className={`p-2 rounded-lg ${iconBg} mr-3`}>
-              <Icon className="w-5 h-5 text-blue-600" />
-            </div>
-            <div>
-              <h3 className={`text-lg font-semibold ${titleColor}`}>{title}</h3>
-              <p className="text-sm text-gray-500">{subtitle}</p>
-            </div>
-          </div>
+  // Conditional styling for Premium vs. Standard
+  const cardClasses = isPremium
+    ? `${baseClasses} bg-yellow-50 border-2 border-yellow-300 hover:shadow-xl`
+    : `${baseClasses} bg-white border border-gray-100 hover:shadow-xl`;
 
-          {/* Description */}
-          <p className="text-sm text-gray-700 mt-2">{description}</p>
-        </div>
+  // Clickable/Interactive styling
+  const clickableClasses =
+    onClick && !isPremium
+      ? "cursor-pointer transform hover:-translate-y-1"
+      : "";
 
-        {/* Premium Upgrade Button (Conditional) */}
-        {isPremium && (
-          <button className="mt-4 w-full bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-semibold py-2 px-4 rounded-lg text-sm transition duration-200">
-            Upgrade to Premium
-          </button>
-        )}
-      </div>
-    );
-  };
+  const titleColor = isPremium ? "text-yellow-700" : "text-gray-900";
+  const subtitleColor = isPremium ? "text-yellow-500" : "text-indigo-400";
+
+  // Icon styling using a subtle gradient or solid background
+  const iconBg = isPremium ? "bg-yellow-200" : "bg-indigo-50";
+  const iconColor = isPremium ? "text-yellow-600" : "text-indigo-600";
+
+  // Determine the click handler for the card
+  const handleClick = isPremium
+    ? (e) => {
+        e.stopPropagation();
+        navigate("/upgrade-premium");
+      }
+    : onClick;
 
   return (
-    <section className="min-h-screen bg-gray-50 pb-16">
-      {/* --- Top Navigation/Header --- */}
-      <nav className="bg-white border-b border-gray-200 p-4 shadow-sm">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <div className="flex items-center space-x-2">
-            <Heart className="w-6 h-6 text-blue-500 fill-blue-500" />
-            <span className="text-xl font-bold text-gray-900">HealthPro</span>
+    <div className={`${cardClasses} ${clickableClasses}`} onClick={handleClick}>
+      <div>
+        {/* Icon and Title */}
+        <div className="flex items-start mb-4">
+          <div className={`p-3 rounded-xl ${iconBg} mr-4`}>
+            <Icon className={`w-6 h-6 ${iconColor}`} />
           </div>
-          <ArrowRight className="w-5 h-5 text-gray-500 cursor-pointer hover:text-gray-700" />
-        </div>
-      </nav>
 
-      {/* --- Dashboard Content --- */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 md:pt-12">
-        {/* Welcome Block */}
-        <div className="mb-8 md:mb-10">
-          <h1 className="text-3xl md:text-4xl font-semibold text-gray-900 mb-1">
-            Welcome back, <span className="font-bold">{userName}!</span>
-          </h1>
-          <p className="text-base text-gray-600">
-            Upgrade to Premium for personalized health reports
-          </p>
+          <div>
+            <h3 className={`text-xl font-bold ${titleColor}`}>{title}</h3>
+            <p className={`text-sm font-medium ${subtitleColor}`}>{subtitle}</p>
+          </div>
         </div>
+        {/* Description */}
+        <p className="text-sm text-gray-600 mt-2">{description}</p>
+      </div>
 
-        {/* --- Feature Cards Grid --- */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+      {/* Premium Upgrade Button (Conditional) */}
+      {isPremium && (
+        <button
+          className="mt-6 w-full bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-3 px-4 rounded-xl text-sm transition duration-200 shadow-md"
+          onClick={(e) => {
+            e.stopPropagation();
+            navigate("/upgrade-premium");
+          }}
+        >
+          <div className="flex items-center justify-center">
+            <Crown className="w-4 h-4 mr-2 fill-current" />
+            Upgrade to Premium
+          </div>
+        </button>
+      )}
+    </div>
+  );
+};
+
+/**
+ * Renders the main HealthPro User Dashboard View with modern UI.
+ */
+function DashboardPage() {
+  const navigate = useNavigate();
+  const userName = "Akshat Negi";
+
+  const renderHealthStat = (Icon, value, unit, label, color) => (
+    <div className="flex items-center space-x-3 p-4 bg-white rounded-xl shadow-sm">
+      <div className={`p-3 rounded-full ${color}-100`}>
+        <Icon className={`w-6 h-6 ${color}-600`} />
+      </div>
+      <div>
+        <p className="text-xl font-bold text-gray-900">
+          {value}
+          <span className="text-sm font-normal ml-1">{unit}</span>
+        </p>
+        <p className="text-sm text-gray-500">{label}</p>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+      {/* Welcome Block & Greeting */}
+      <div className="mb-8 md:mb-10">
+        <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-1">
+          Hello, <span className="text-indigo-600">{userName}!</span> 👋
+        </h1>
+
+        <p className="text-lg text-gray-600">
+          Your personalized **Health Snapshot** and environment monitors for
+          today.
+        </p>
+      </div>
+      ---
+      {/* Health Snapshot Section */}
+      <div className="mb-10">
+        <h2 className="text-2xl font-semibold text-gray-800 mb-4">
+          Health Snapshot
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          {renderHealthStat(
+            Heart,
+            healthSnapshot.heartRate,
+            "bpm",
+            "Resting Heart Rate",
+            "red"
+          )}
+          {renderHealthStat(
+            Activity,
+            healthSnapshot.stepsToday.toLocaleString(),
+            "steps",
+            "Activity Today",
+            "green"
+          )}
+          {renderHealthStat(
+            SunMedium,
+            healthSnapshot.sleepScore,
+            "/10",
+            "Avg. Sleep Score",
+            "purple"
+          )}
+        </div>
+      </div>
+      ---
+      {/* Feature Cards Grid */}
+      <div className="mb-10">
+        <h2 className="text-2xl font-semibold text-gray-800 mb-4">
+          Environmental & Health Tools
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <FeatureCard
             icon={Droplet}
             title="Water Quality"
             subtitle="Check by city"
-            description="View water quality data for your city"
+            description="View up-to-date water quality data for your specified location."
+            onClick={() => navigate("/water-quality")}
           />
 
           <FeatureCard
             icon={Cloud}
-            title="Air Quality"
+            title="Air Quality Index"
             subtitle="Real-time pollution"
-            description="Monitor air pollution levels in your area"
+            description="Monitor real-time Air Quality Index (AQI) and pollution levels in your area."
+            onClick={() => navigate("/air-quality")}
           />
 
           <FeatureCard
             icon={FileText}
-            title="Health Report"
-            subtitle="Premium only"
-            description="Upgrade to access personalized health reports"
+            title="Personalized Health Report"
+            subtitle="Premium only feature"
+            description="Unlock AI-powered analysis of your biometrics and tailored lifestyle advice."
             isPremium={true}
           />
         </div>
+      </div>
+      ---
+      {/* Premium Upgrade Banner (More prominent, gradient background) */}
+      <div className="p-8 md:p-10 rounded-3xl bg-gradient-to-r from-indigo-700 to-blue-600 shadow-2xl">
+        <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 md:space-x-8">
+          <div className="flex items-center space-x-5">
+            <Crown className="w-12 h-12 text-yellow-300 fill-yellow-300" />
 
-        {/* --- Premium Upgrade Banner --- */}
-        <div className="p-8 rounded-lg bg-yellow-500 shadow-xl">
-          <div className="flex items-center space-x-4">
-            <Crown className="w-10 h-10 text-yellow-900 fill-yellow-900" />
             <div>
-              <h2 className="text-2xl md:text-3xl font-bold text-yellow-900 mb-1">
-                Upgrade to Premium
+              <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-1">
+                Unlock HealthPro **Premium**
               </h2>
-              <p className="text-lg text-yellow-800 font-medium mb-3">
-                Get AI-powered personalized health reports for just **₹85!**
+
+              <p className="text-lg text-indigo-100 font-medium">
+                Get **unlimited reports** and priority support for just
+                **₹85/month!**
               </p>
-              <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg shadow-md transition duration-200">
-                Get Premium Now
-              </button>
             </div>
           </div>
+
+          <button
+            className="w-full md:w-auto flex-shrink-0 bg-yellow-400 hover:bg-yellow-500 text-indigo-900 font-bold py-3 px-8 rounded-xl shadow-lg transition duration-200 transform hover:scale-[1.02]"
+            onClick={() => navigate("/upgrade-premium")}
+          >
+            Go Premium Now
+          </button>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 
-export default HealthProDashboard;
+export default DashboardPage;
