@@ -18,7 +18,7 @@ const healthSnapshot = {
   sleepScore: 8.1,
 };
 
-// --- Helper component for the Feature Cards ---
+// --- Helper component for the Feature Cards (PASTED MODIFIED VERSION HERE) ---
 const FeatureCard = ({
   icon: Icon,
   title,
@@ -26,32 +26,38 @@ const FeatureCard = ({
   description,
   isPremium = false,
   onClick,
+  themeClasses = {}, // New prop for custom styling
 }) => {
-  const navigate = useNavigate();
+  const navigate = useNavigate(); // Base styling for the card
 
-  // Base styling for the card
   const baseClasses =
-    "p-6 rounded-2xl shadow-lg h-full transition duration-300 flex flex-col justify-between";
+    "p-6 rounded-2xl shadow-lg h-full transition duration-300 flex flex-col justify-between"; // Conditional styling for Premium vs. Standard (using default values if not provided)
 
-  // Conditional styling for Premium vs. Standard
   const cardClasses = isPremium
     ? `${baseClasses} bg-yellow-50 border-2 border-yellow-300 hover:shadow-xl`
-    : `${baseClasses} bg-white border border-gray-100 hover:shadow-xl`;
+    : `${baseClasses} ${
+        themeClasses.card || "bg-white border border-gray-100"
+      } hover:shadow-xl`; // Clickable/Interactive styling
 
-  // Clickable/Interactive styling
   const clickableClasses =
     onClick && !isPremium
       ? "cursor-pointer transform hover:-translate-y-1"
-      : "";
+      : ""; // Color classes for standard vs. custom themes
 
-  const titleColor = isPremium ? "text-yellow-700" : "text-gray-900";
-  const subtitleColor = isPremium ? "text-yellow-500" : "text-indigo-400";
+  const titleColor = isPremium
+    ? "text-yellow-700"
+    : themeClasses.title || "text-gray-900";
+  const subtitleColor = isPremium
+    ? "text-yellow-500"
+    : themeClasses.subtitle || "text-indigo-400"; // Icon styling using a subtle gradient or solid background
 
-  // Icon styling using a subtle gradient or solid background
-  const iconBg = isPremium ? "bg-yellow-200" : "bg-indigo-50";
-  const iconColor = isPremium ? "text-yellow-600" : "text-indigo-600";
+  const iconBg = isPremium
+    ? "bg-yellow-200"
+    : themeClasses.iconBg || "bg-indigo-50";
+  const iconColor = isPremium
+    ? "text-yellow-600"
+    : themeClasses.iconColor || "text-indigo-600"; // Determine the click handler for the card
 
-  // Determine the click handler for the card
   const handleClick = isPremium
     ? (e) => {
         e.stopPropagation();
@@ -70,13 +76,13 @@ const FeatureCard = ({
 
           <div>
             <h3 className={`text-xl font-bold ${titleColor}`}>{title}</h3>
+
             <p className={`text-sm font-medium ${subtitleColor}`}>{subtitle}</p>
           </div>
         </div>
         {/* Description */}
         <p className="text-sm text-gray-600 mt-2">{description}</p>
       </div>
-
       {/* Premium Upgrade Button (Conditional) */}
       {isPremium && (
         <button
@@ -108,6 +114,7 @@ function DashboardPage() {
       <div className={`p-3 rounded-full ${color}-100`}>
         <Icon className={`w-6 h-6 ${color}-600`} />
       </div>
+
       <div>
         <p className="text-xl font-bold text-gray-900">
           {value}
@@ -116,27 +123,42 @@ function DashboardPage() {
         <p className="text-sm text-gray-500">{label}</p>
       </div>
     </div>
-  );
+  ); // --- NEW Theme objects for Water and Air Quality ---
 
+  const waterTheme = {
+    card: "bg-blue-50 border border-blue-200",
+    iconBg: "bg-blue-200",
+    iconColor: "text-blue-600",
+    title: "text-blue-800",
+    subtitle: "text-blue-500",
+  };
+
+  const airTheme = {
+    card: "bg-sky-50 border border-sky-200",
+    iconBg: "bg-sky-200",
+    iconColor: "text-sky-600",
+    title: "text-sky-800",
+    subtitle: "text-sky-500",
+  }; // --------------------------------------------------------
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       {/* Welcome Block & Greeting */}
       <div className="mb-8 md:mb-10">
         <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-1">
-          Hello, <span className="text-indigo-600">{userName}!</span> 👋
+          Hello, <span className="text-indigo-600">{userName}!</span>
+          👋
         </h1>
 
         <p className="text-lg text-gray-600">
-          Your personalized **Health Snapshot** and environment monitors for
-          today.
+          Your personalized Health Snapshot and environment monitors for today.
         </p>
       </div>
-      ---
-      {/* Health Snapshot Section */}
+      --- {/* Health Snapshot Section */}
       <div className="mb-10">
         <h2 className="text-2xl font-semibold text-gray-800 mb-4">
           Health Snapshot
         </h2>
+
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {renderHealthStat(
             Heart,
@@ -145,6 +167,7 @@ function DashboardPage() {
             "Resting Heart Rate",
             "red"
           )}
+
           {renderHealthStat(
             Activity,
             healthSnapshot.stepsToday.toLocaleString(),
@@ -152,6 +175,7 @@ function DashboardPage() {
             "Activity Today",
             "green"
           )}
+
           {renderHealthStat(
             SunMedium,
             healthSnapshot.sleepScore,
@@ -161,27 +185,39 @@ function DashboardPage() {
           )}
         </div>
       </div>
-      ---
-      {/* Feature Cards Grid */}
+      --- {/* Feature Cards Grid */}
       <div className="mb-10">
         <h2 className="text-2xl font-semibold text-gray-800 mb-4">
           Environmental & Health Tools
         </h2>
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <FeatureCard
             icon={Droplet}
-            title="Water Quality"
+            title="Water Quality 💧"
             subtitle="Check by city"
-            description="View up-to-date water quality data for your specified location."
+            description={
+              <>
+                Current status: **Good (TDS: 150ppm)**. View up-to-date water
+                quality data for your specified location.
+              </>
+            }
             onClick={() => navigate("/water-quality")}
+            themeClasses={waterTheme} // Applied new theme
           />
 
           <FeatureCard
             icon={Cloud}
-            title="Air Quality Index"
+            title="Air Quality Index 💨"
             subtitle="Real-time pollution"
-            description="Monitor real-time Air Quality Index (AQI) and pollution levels in your area."
+            description={
+              <>
+                Current AQI: **45 (Good)**. Monitor real-time Air Quality Index
+                (AQI) and pollution levels in your area.
+              </>
+            }
             onClick={() => navigate("/air-quality")}
+            themeClasses={airTheme} // Applied new theme
           />
 
           <FeatureCard
@@ -202,12 +238,11 @@ function DashboardPage() {
 
             <div>
               <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-1">
-                Unlock HealthPro **Premium**
+                Unlock HealthPro Premium
               </h2>
 
               <p className="text-lg text-indigo-100 font-medium">
-                Get **unlimited reports** and priority support for just
-                **₹85/month!**
+                Get unlimited reports and priority support for just ₹85/month!
               </p>
             </div>
           </div>
